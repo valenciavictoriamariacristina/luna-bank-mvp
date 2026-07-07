@@ -7,14 +7,14 @@ export default function HomePage() {
     <main className="min-h-screen bg-night text-white">
       <section className="mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-6">
         <nav className="flex items-center justify-between">
-          <Link href="/" className="text-xl font-semibold">
+          <Link href="/" className="text-xl font-semibold tracking-tight">
             Luna Bank
           </Link>
           <div className="flex items-center gap-3">
             <Link href="/login" className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">
               Entrar
             </Link>
-            <Link href="/dashboard" className="rounded-md bg-gold px-4 py-2 text-sm font-semibold text-night">
+            <Link href="/login" className="rounded-md bg-gold px-4 py-2 text-sm font-semibold text-night">
               Ver demo
             </Link>
           </div>
@@ -22,45 +22,45 @@ export default function HomePage() {
 
         <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">Primera versión</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">Banca digital simulada</p>
             <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-tight md:text-7xl">
               Luna Bank
             </h1>
-            <p className="mt-5 max-w-xl text-xl leading-8 text-moon/80">
+            <p className="mt-5 max-w-xl text-xl leading-8 text-moon/85">
               La banca que evoluciona contigo.
             </p>
-            <p className="mt-5 max-w-2xl leading-7 text-moon/65">
-              Prototipo de banca digital con cuenta en pesos, cuenta en dólares, tarjeta virtual,
-              crédito responsable y panel administrativo. Todo funciona con datos simulados.
+            <p className="mt-5 max-w-2xl leading-7 text-moon/68">
+              Una experiencia financiera moderna para explorar cuentas en pesos, dolares, tarjeta virtual,
+              credito responsable y operacion administrativa. Todo permanece en modo prototipo.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/login" className="rounded-md bg-gold px-5 py-3 text-center font-semibold text-night">
+              <Link href="/login" className="rounded-md bg-gold px-5 py-3 text-center font-semibold text-night shadow-sm">
                 Crear cuenta demo
               </Link>
-              <Link href="/admin" className="rounded-md border border-white/20 px-5 py-3 text-center font-semibold">
-                Abrir panel admin
+              <Link href="/login?next=/admin" className="rounded-md border border-white/20 px-5 py-3 text-center font-semibold">
+                Entrar al panel admin
               </Link>
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/8 p-5 shadow-lunar backdrop-blur">
-            <div className="rounded-lg bg-white p-5 text-night">
+          <div className="rounded-lg border border-white/10 bg-white/10 p-5 shadow-lunar backdrop-blur">
+            <div className="rounded-lg bg-ivory p-5 text-ink shadow-premium">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-night/55">Cliente demo</p>
+                  <p className="text-sm text-ink/55">Cliente demo</p>
                   <h2 className="text-2xl font-semibold">{currentUser.name}</h2>
                 </div>
-                <span className="rounded-md bg-emerald-100 px-3 py-2 text-sm font-semibold text-emerald-800">
+                <span className="rounded-md bg-teal/10 px-3 py-2 text-sm font-semibold text-teal">
                   Activo
                 </span>
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-md bg-moon p-4">
-                  <p className="text-sm text-night/55">Cuenta COP</p>
+                  <p className="text-sm text-ink/55">Cuenta COP</p>
                   <p className="mt-2 text-2xl font-semibold">{moneyCop(currentUser.balanceCop)}</p>
                 </div>
                 <div className="rounded-md bg-[#fff8e8] p-4">
-                  <p className="text-sm text-night/55">Cuenta USD</p>
+                  <p className="text-sm text-ink/55">Cuenta USD</p>
                   <p className="mt-2 text-2xl font-semibold">{moneyUsd(currentUser.balanceUsd)}</p>
                 </div>
               </div>

@@ -9,14 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        night: "#081225",
-        "night-2": "#101f3a",
-        moon: "#eef4ff",
-        gold: "#d7b56d",
-        mist: "#8fa3c7"
+        night: "#07111f",
+        "night-2": "#102033",
+        moon: "#f4f7fb",
+        gold: "#c9a45c",
+        mist: "#8294ad",
+        ivory: "#fbfaf6",
+        teal: "#0f766e",
+        ink: "#162033"
       },
       boxShadow: {
-        lunar: "0 24px 70px rgba(8, 18, 37, 0.22)"
+        lunar: "0 24px 70px rgba(7, 17, 31, 0.22)",
+        premium: "0 18px 48px rgba(16, 32, 51, 0.12)"
       }
     }
   },

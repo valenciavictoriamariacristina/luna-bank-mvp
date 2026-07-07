@@ -12,9 +12,9 @@ export default function DollarsPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Dólares"
+        eyebrow="Dolares"
         title="Compra y venta simulada de USD"
-        description="Explora conversiones COP/USD con tasas de demostración. Ninguna operación mueve dinero real."
+        description="Explora conversiones COP/USD con tasas de demostracion. Ninguna operacion mueve dinero real."
       />
       <div className="grid gap-5 md:grid-cols-3">
         <MetricCard label="Saldo USD" value={moneyUsd(currentUser.balanceUsd)} helper="Disponible simulado" tone="dark" />

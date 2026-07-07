@@ -13,12 +13,12 @@ export default function DashboardPage() {
       <PageHeader
         eyebrow="Dashboard"
         title={`Hola, ${currentUser.name.split(" ")[0]}`}
-        description="Vista principal del cliente con saldos, tarjeta virtual, movimientos y estado de crédito."
+        description="Vista principal del cliente con saldos, tarjeta virtual, movimientos y estado de credito."
       />
       <div className="grid gap-5 md:grid-cols-3">
         <MetricCard label="Saldo en pesos" value={moneyCop(currentUser.balanceCop)} helper="Cuenta principal COP" tone="dark" />
-        <MetricCard label="Saldo en dólares" value={moneyUsd(currentUser.balanceUsd)} helper="Cuenta USD simulada" tone="gold" />
-        <MetricCard label="Antigüedad" value="138 días" helper="Cliente desde febrero de 2026" />
+        <MetricCard label="Saldo en dolares" value={moneyUsd(currentUser.balanceUsd)} helper="Cuenta USD simulada" tone="gold" />
+        <MetricCard label="Antiguedad" value="138 dias" helper="Cliente desde febrero de 2026" />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <VirtualCard name={currentUser.name} last4={currentUser.cardLast4} />

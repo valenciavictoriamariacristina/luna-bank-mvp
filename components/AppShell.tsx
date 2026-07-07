@@ -15,7 +15,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <main className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-night px-6 py-8 text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-gradient-to-b from-night via-night to-night-2 px-6 py-8 text-white lg:flex">
         <Link href="/" className="mb-10 block">
           <div className="text-sm uppercase tracking-[0.28em] text-gold">Luna</div>
           <div className="text-2xl font-semibold">Luna Bank</div>
@@ -32,7 +32,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto space-y-3">
-          <div className="rounded-md border border-white/10 bg-white/5 p-4 text-sm text-moon/75">
+          <div className="rounded-md border border-white/10 bg-white/5 p-4 text-sm text-moon/75 shadow-sm">
             <p className="font-semibold text-white">{session?.name || "Sesion demo"}</p>
             <p className="mt-1">{session?.role === "admin" ? "Administrador" : "Cliente"}</p>
           </div>
@@ -42,7 +42,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           >
             Cerrar sesion
           </Link>
-          <div className="rounded-md border border-white/10 bg-white/5 p-4 text-sm text-moon/75">
+          <div className="rounded-md border border-gold/20 bg-gold/10 p-4 text-sm text-moon/80">
             Prototipo sin dinero real. Operaciones y saldos son simulados.
           </div>
         </div>
