@@ -1,4 +1,5 @@
-// Esquema futuro para PostgreSQL. El MVP actual usa datos simulados en lib/mockData.ts.
+// Esquema base para PostgreSQL. El MVP actual conserva datos demo en lib/mockData.ts
+// mientras se conecta autenticacion y persistencia real.
 generator client {
   provider = "prisma-client-js"
 }
@@ -9,26 +10,95 @@ datasource db {
 }
 
 model User {
-  id                 String   @id @default(cuid())
+  id                 String         @id @default(cuid())
   name               String
-  email              String   @unique
-  registeredAt       DateTime @default(now())
-  balanceCop         Int      @default(0)
-  balanceUsdCents    Int      @default(0)
-  averageBalanceCop  Int      @default(0)
-  hasOverduePayments Boolean  @default(false)
-  hasRecurringIncome Boolean  @default(false)
+  email              String         @unique
+  role               Role           @default(CUSTOMER)
+  registeredAt       DateTime       @default(now())
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  averageBalanceCop  Int            @default(0)
+  hasOverduePayments Boolean        @default(false)
+  hasRecurringIncome Boolean        @default(false)
+  accounts           Account[]
+  cards              Card[]
+  creditReviews      CreditReview[]
   movements          Movement[]
 }
 
-model Movement {
-  id        String   @id @default(cuid())
+model Account {
+  id        String      @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User        @relation(fields: [userId], references: [id])
+  type      AccountType
+  currency  Currency
+  balance   Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([userId, type, currency])
+}
+
+model Card {
+  id         String     @id @default(cuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id])
+  last4      String
+  status     CardStatus @default(ACTIVE)
+  dailyLimit Int        @default(2500000)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model Movement {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id])
   title     String
   category  String
   amount    Int
-  currency  String
-  status    String
-  createdAt DateTime @default(now())
+  currency  Currency
+  status    MovementStatus
+  createdAt DateTime       @default(now())
+}
+
+model CreditReview {
+  id                     String   @id @default(cuid())
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id])
+  eligible               Boolean
+  daysRegistered         Int
+  recentMovementCount    Int
+  hasOverduePayments     Boolean
+  averageBalancePositive Boolean
+  hasRecurringIncome     Boolean
+  createdAt              DateTime @default(now())
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  USD_WALLET
+}
+
+enum Currency {
+  COP
+  USD
+}
+
+enum CardStatus {
+  ACTIVE
+  FROZEN
+  CANCELED
+}
+
+enum MovementStatus {
+  COMPLETED
+  PENDING
+  REJECTED
 }
