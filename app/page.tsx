@@ -8,7 +8,7 @@ export default function HomePage() {
       <section className="mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-6">
         <nav className="flex items-center justify-between">
           <Link href="/" className="text-xl font-semibold tracking-tight">
-            Luna Bank
+            Luna Financial Group
           </Link>
           <div className="flex items-center gap-3">
             <Link href="/login" className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">
@@ -22,16 +22,18 @@ export default function HomePage() {
 
         <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">Banca digital simulada</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold">Plataforma financiera en desarrollo</p>
             <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-tight md:text-7xl">
-              Luna Bank
+              Luna Financial Group
             </h1>
             <p className="mt-5 max-w-xl text-xl leading-8 text-moon/85">
-              La banca que evoluciona contigo.
+              Tecnologia financiera que evoluciona contigo.
             </p>
             <p className="mt-5 max-w-2xl leading-7 text-moon/68">
-              Una experiencia financiera moderna para explorar cuentas en pesos, dolares, tarjeta virtual,
-              credito responsable y operacion administrativa. Todo permanece en modo prototipo.
+              Una experiencia tecnologica para explorar herramientas de gestion financiera, cuentas simuladas en
+              diferentes monedas, tarjetas virtuales, analitica y soluciones de credito responsable. Todas las
+              funcionalidades disponibles actualmente corresponden a un entorno de demostracion y no constituyen
+              servicios bancarios reales. Prototipo en etapa de desarrollo.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/login" className="rounded-md bg-gold px-5 py-3 text-center font-semibold text-night shadow-sm">
